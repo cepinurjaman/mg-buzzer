@@ -14,8 +14,7 @@ class MGBuzzer extends StatelessWidget {
       title: 'MG BUZZER',
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: Colors.black,
-        primaryColor: Colors.amber,
+        primarySwatch: Colors.amber,
       ),
       home: const HomePage(),
     );
@@ -29,13 +28,9 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.amber,
-        foregroundColor: Colors.black,
         title: const Text(
           'MG BUZZER',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
       body: Center(
@@ -57,17 +52,10 @@ class HomePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Platform Tugas MG BUZZER',
-              style: TextStyle(color: Colors.white),
-            ),
+            const Text('Platform Tugas MG BUZZER'),
             const SizedBox(height: 30),
             ElevatedButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.amber,
-                foregroundColor: Colors.black,
-              ),
               child: const Text('MULAI'),
             ),
           ],
