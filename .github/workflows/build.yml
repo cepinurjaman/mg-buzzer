@@ -1,6 +1,13 @@
-name: Build MG BUZZER APK
+name: MG BUZZER APK BUILDER
 
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -10,22 +17,40 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
-      - name: Generate Android Project
-        run: flutter create --platforms=android --org com.mgbuzzer .
+      - name: Create Fresh Flutter Android Project
+        run: |
+          flutter create \
+            --platforms=android \
+            --org com.mgstore \
+            --project-name mg_buzzer \
+            app
+
+      - name: Install App Source
+        run: |
+          cp lib/main.dart app/lib/main.dart
 
       - name: Install Dependencies
+        working-directory: app
         run: flutter pub get
 
-      - name: Build APK
+      - name: Build Release APK
+        working-directory: app
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: MG-BUZZER-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: MG-BUZZER-ANDROID
+          path: app/build/app/outputs/flutter-apk/app-release.apk
