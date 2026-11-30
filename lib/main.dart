@@ -38,129 +38,178 @@ class AuthGate extends StatelessWidget {
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
+
 class _LoginPageState extends State<LoginPage> {
-  final email = TextEditingController(), pass = TextEditingController(), name = TextEditingController();
-  bool register = false, busy = false;
+  final email = TextEditingController();
+  final pass = TextEditingController();
+  final name = TextEditingController();
+
+  bool register = false;
+  bool busy = false;
+
   Future<void> go() async {
-    if (email.text.trim().isEmpty || pass.text.length < 6) { msg(context, 'Isi email dan password minimal 6 karakter.'); return; }
+    if (email.text.trim().isEmpty ||
+        pass.text.length < 6) {
+      msg(context, 'Isi email dan password minimal 6 karakter.');
+      return;
+    }
+
+    if (register && name.text.trim().isEmpty) {
+      msg(context, 'Nama wajib diisi.');
+      return;
+    }
+
     setState(() => busy = true);
+
     try {
       if (register) {
-        if (name.text.trim().isEmpty) { msg(context, 'Nama wajib diisi.'); return; }
-        final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email.text.trim(), password: pass.text);
-        await FirebaseFirestore.instance.collection('users').doc(cred.user!.uid).set({
-          'name': name.text.trim(), 'email': email.text.trim(), 'role': 'member', 'balance': 0, 'createdAt': FieldValue.serverTimestamp()
+        final cred = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(
+          email: email.text.trim(),
+          password: pass.text,
+        );
+
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(cred.user!.uid)
+            .set({
+          'name': name.text.trim(),
+          'email': email.text.trim(),
+          'role': 'member',
+          'balance': 0,
+          'createdAt': FieldValue.serverTimestamp(),
         });
       } else {
-        await FirebaseAuth.instance.signInWithEmailAndPassword(email: email.text.trim(), password: pass.text);
+        await FirebaseAuth.instance
+            .signInWithEmailAndPassword(
+          email: email.text.trim(),
+          password: pass.text,
+        );
       }
-    } on FirebaseAuthException catch (e) { if (mounted) msg(context, e.message ?? e.code); }
-      catch (e) { if (mounted) msg(context, 'Gagal: $e'); }
-    finally { if (mounted) setState(() => busy = false); }
+    } on FirebaseAuthException catch (e) {
+      if (mounted) {
+        msg(context, e.message ?? e.code);
+      }
+    } catch (e) {
+      if (mounted) {
+        msg(context, 'Gagal: $e');
+      }
+    } finally {
+      if (mounted) {
+        setState(() => busy = false);
+      }
+    }
   }
+
   @override
-  void dispose() { email.dispose(); pass.dispose(); name.dispose(); super.dispose(); }
+  void dispose() {
+    email.dispose();
+    pass.dispose();
+    name.dispose();
+    super.dispose();
+  }
+
   @override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(22),
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Icon(
-                  Icons.campaign,
-                  size: 52,
-                  color: Colors.amber,
-                ),
-                const Text(
-                  'MG BUZZER',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Icon(
+                    Icons.campaign,
+                    size: 52,
+                    color: Colors.amber,
                   ),
-                ),
-                const SizedBox(height: 20),
-                if (register)
+
+                  const Text(
+                    'MG BUZZER',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  if (register)
+                    TextField(
+                      controller: name,
+                      decoration: const InputDecoration(
+                        labelText: 'Nama',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+
+                  if (register)
+                    const SizedBox(height: 10),
+
                   TextField(
-                    controller: name,
+                    controller: email,
+                    keyboardType: TextInputType.emailAddress,
                     decoration: const InputDecoration(
-                      labelText: 'Nama',
+                      labelText: 'Email',
                       border: OutlineInputBorder(),
                     ),
                   ),
-                if (register) const SizedBox(height: 10),
-                TextField(
-                  controller: email,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    border: OutlineInputBorder(),
+
+                  const SizedBox(height: 10),
+
+                  TextField(
+                    controller: pass,
+                    obscureText: true,
+                    decoration: const InputDecoration(
+                      labelText: 'Password',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: pass,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                    border: OutlineInputBorder(),
+
+                  const SizedBox(height: 16),
+
+                  FilledButton(
+                    onPressed: busy ? null : go,
+                    child: Text(
+                      busy
+                          ? 'Memproses...'
+                          : register
+                              ? 'DAFTAR'
+                              : 'MASUK',
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: busy ? null : go,
-                  child: Text(
-                    busy
-                        ? 'Memproses...'
-                        : register
-                            ? 'DAFTAR'
-                            : 'MASUK',
+
+                  TextButton(
+                    onPressed: busy
+                        ? null
+                        : () {
+                            setState(() {
+                              register = !register;
+                            });
+                          },
+                    child: Text(
+                      register
+                          ? 'Sudah punya akun? Masuk'
+                          : 'Belum punya akun? Daftar',
+                    ),
                   ),
-                ),
-                TextButton(
-                  onPressed: () => setState(
-                    () => register = !register,
-                  ),
-                  child: Text(
-                    register
-                        ? 'Sudah punya akun? Masuk'
-                        : 'Belum punya akun? Daftar',
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
-}
-    body: Center(child: SingleChildScrollView(padding: const EdgeInsets.all(22), child: Card(
-      child: Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Icon(Icons.campaign, size: 52, color: Colors.amber),
-        const Text('MG BUZZER', textAlign: TextAlign.center, style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 20),
-        if (register) TextField(controller: name, decoration: const InputDecoration(labelText: 'Nama', border: OutlineInputBorder())),
-        if (register) const SizedBox(height: 10),
-        TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder())),
-        const SizedBox(height: 10),
-        TextField(controller: pass, obscureText: true, decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder())),
-        const SizedBox(height: 16),
-        FilledButton(onPressed: busy ? null : go, child: Text(busy ? 'Memproses...' : register ? 'DAFTAR' : 'MASUK')),
-        TextButton(onPressed: () => setState(() => register = !register), child: Text(register ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar')),
-      ])),
-    )),
-  );
+    );
+  }
 }
 
 class HomePage extends StatelessWidget {
