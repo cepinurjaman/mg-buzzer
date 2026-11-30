@@ -1,97 +1,116 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const MGBuzzer());
+void main() {
+  runApp(const MGBuzzer());
+}
+
+const Color yellow = Color(0xFFFFD600);
+const Color black = Color(0xFF111111);
+const Color darkGrey = Color(0xFF1E1E1E);
 
 class MGBuzzer extends StatelessWidget {
   const MGBuzzer({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'MG BUZZER',
-        theme: ThemeData(
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'MG BUZZER',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: black,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: yellow,
           brightness: Brightness.dark,
-          scaffoldBackgroundColor: const Color(0xFF151219),
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.amber,
-            brightness: Brightness.dark,
-          ),
         ),
-        home: const WelcomePage(),
-      );
+        useMaterial3: true,
+      ),
+      home: const WelcomePage(),
+    );
+  }
 }
 
+// HALAMAN PEMBUKA
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'MG BUZZER',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.campaign,
-                  size: 90,
-                  color: Colors.amber,
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.campaign, size: 90, color: yellow),
+              const SizedBox(height: 20),
+              const Text(
+                'MG BUZZER',
+                style: TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.bold,
+                  color: yellow,
                 ),
-                const SizedBox(height: 20),
-                const Text(
-                  'SELAMAT DATANG',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.amber,
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Platform tugas dan aktivitas digital',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white70),
+              ),
+              const SizedBox(height: 35),
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: yellow,
+                    foregroundColor: black,
                   ),
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  'Platform Tugas MG BUZZER',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 32),
-                SizedBox(
-                  width: 170,
-                  height: 52,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber,
-                      foregroundColor: Colors.black,
-                    ),
-                    onPressed: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const DashboardPage(),
-    ),
-  );
-},
-                    child: const Text(
-                      'MULAI',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const DashboardPage(),
                       ),
+                    );
+                  },
+                  child: const Text(
+                    'MULAI',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
+// MODEL TUGAS
+class TaskItem {
+  final int id;
+  final String title;
+  final String description;
+  final int reward;
+  final IconData icon;
+
+  const TaskItem({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.reward,
+    required this.icon,
+  });
+}
+
+// DASHBOARD UTAMA
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
@@ -102,233 +121,556 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int selectedIndex = 0;
 
-  final pages = const [
-    DashboardHome(),
-    SectionPage(
-      title: 'TUGAS',
-      icon: Icons.assignment_outlined,
-      description: 'Daftar tugas akan ditampilkan di sini.',
+  final List<TaskItem> tasks = const [
+    TaskItem(
+      id: 1,
+      title: 'Isi Survei Produk',
+      description:
+          'Isi survei singkat tentang pengalaman menggunakan sebuah produk. Berikan jawaban sesuai pendapat sendiri.',
+      reward: 5000,
+      icon: Icons.assignment,
     ),
-    SectionPage(
-      title: 'PEKERJAAN',
-      icon: Icons.work_outline,
-      description: 'Daftar pekerjaan akan ditampilkan di sini.',
+    TaskItem(
+      id: 2,
+      title: 'Uji Fitur Aplikasi',
+      description:
+          'Coba fitur aplikasi demo dan tuliskan masukan atau bug yang kamu temukan.',
+      reward: 7500,
+      icon: Icons.phone_android,
     ),
-    SectionPage(
-      title: 'PROFIL',
-      icon: Icons.person_outline,
-      description: 'Informasi profil pengguna akan ditampilkan di sini.',
+    TaskItem(
+      id: 3,
+      title: 'Kuis Pengetahuan',
+      description:
+          'Baca materi singkat yang disediakan, kemudian jawab pertanyaan kuis.',
+      reward: 3000,
+      icon: Icons.quiz,
     ),
   ];
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'MG BUZZER',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ),
-        body: pages[selectedIndex],
-        bottomNavigationBar: NavigationBar(
-          backgroundColor: const Color(0xFF211D25),
-          indicatorColor: Colors.amber.withOpacity(0.2),
-          selectedIndex: selectedIndex,
-          onDestinationSelected: (index) {
-            setState(() {
-              selectedIndex = index;
-            });
-          },
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Beranda',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.assignment_outlined),
-              label: 'Tugas',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.work_outline),
-              label: 'Pekerjaan',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              label: 'Profil',
-            ),
-          ],
-        ),
-      );
-}
+  final Set<int> acceptedTasks = {};
+  final Set<int> completedTasks = {};
 
-class DashboardHome extends StatelessWidget {
-  const DashboardHome({super.key});
+  void takeTask(int id) {
+    setState(() {
+      acceptedTasks.add(id);
+    });
+  }
+
+  void completeTask(int id) {
+    setState(() {
+      completedTasks.add(id);
+    });
+  }
+
+  int get demoBalance {
+    return tasks
+        .where((task) => completedTasks.contains(task.id))
+        .fold(0, (total, task) => total + task.reward);
+  }
 
   @override
-  Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          const Text(
-            'SELAMAT DATANG DI MG BUZZER',
-            style: TextStyle(
-              color: Colors.amber,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'Pilih menu untuk melanjutkan.',
-            style: TextStyle(color: Colors.white70),
-          ),
-          const SizedBox(height: 24),
+  Widget build(BuildContext context) {
+    final pages = [
+      DashboardHome(
+        onOpenTasks: () => setState(() => selectedIndex = 1),
+        onOpenJobs: () => setState(() => selectedIndex = 2),
+        onOpenProfile: () => setState(() => selectedIndex = 3),
+      ),
+      TaskListPage(
+        tasks: tasks,
+        acceptedTasks: acceptedTasks,
+        onTakeTask: takeTask,
+      ),
+      JobsPage(
+        tasks: tasks,
+        acceptedTasks: acceptedTasks,
+        completedTasks: completedTasks,
+        onComplete: completeTask,
+      ),
+      ProfilePage(
+        acceptedCount: acceptedTasks.length,
+        completedCount: completedTasks.length,
+        balance: demoBalance,
+      ),
+    ];
 
-          _MenuCard(
-            icon: Icons.assignment_outlined,
-            title: 'Tugas',
-            subtitle: 'Lihat daftar tugas',
-            onTap: () => _open(
-              context,
-              'TUGAS',
-              Icons.assignment_outlined,
-              'Daftar tugas akan ditampilkan di sini.',
-            ),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: black,
+        title: const Text(
+          'MG BUZZER',
+          style: TextStyle(
+            color: yellow,
+            fontWeight: FontWeight.bold,
           ),
-
-          _MenuCard(
-            icon: Icons.work_outline,
-            title: 'Pekerjaan',
-            subtitle: 'Lihat daftar pekerjaan',
-            onTap: () => _open(
-              context,
-              'PEKERJAAN',
-              Icons.work_outline,
-              'Daftar pekerjaan akan ditampilkan di sini.',
-            ),
-          ),
-
-          _MenuCard(
-            icon: Icons.person_outline,
-            title: 'Profil',
-            subtitle: 'Lihat informasi pengguna',
-            onTap: () => _open(
-              context,
-              'PROFIL',
-              Icons.person_outline,
-              'Informasi profil pengguna akan ditampilkan di sini.',
-            ),
+        ),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: Icon(Icons.notifications_none, color: yellow),
           ),
         ],
-      );
-
-  void _open(
-    BuildContext context,
-    String title,
-    IconData icon,
-    String description,
-  ) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => SectionPage(
-          title: title,
-          icon: icon,
-          description: description,
-        ),
+      ),
+      body: pages[selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: darkGrey,
+        indicatorColor: yellow.withOpacity(0.2),
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() => selectedIndex = index);
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home, color: yellow),
+            label: 'Beranda',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.assignment_outlined),
+            selectedIcon: Icon(Icons.assignment, color: yellow),
+            label: 'Tugas',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.work_outline),
+            selectedIcon: Icon(Icons.work, color: yellow),
+            label: 'Pekerjaan',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person, color: yellow),
+            label: 'Profil',
+          ),
+        ],
       ),
     );
   }
 }
 
-class _MenuCard extends StatelessWidget {
-  const _MenuCard({
+// BERANDA
+class DashboardHome extends StatelessWidget {
+  final VoidCallback onOpenTasks;
+  final VoidCallback onOpenJobs;
+  final VoidCallback onOpenProfile;
+
+  const DashboardHome({
+    super.key,
+    required this.onOpenTasks,
+    required this.onOpenJobs,
+    required this.onOpenProfile,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            color: yellow,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'SELAMAT DATANG!',
+                style: TextStyle(
+                  color: black,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 21,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Temukan tugas digital dan kumpulkan poin dari aktivitas yang kamu selesaikan.',
+                style: TextStyle(color: black),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        const Text(
+          'MENU UTAMA',
+          style: TextStyle(
+            color: yellow,
+            fontSize: 17,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        MenuCard(
+          icon: Icons.assignment,
+          title: 'TUGAS TERSEDIA',
+          subtitle: 'Lihat dan ambil tugas yang tersedia',
+          onTap: onOpenTasks,
+        ),
+        MenuCard(
+          icon: Icons.work,
+          title: 'PEKERJAAN SAYA',
+          subtitle: 'Pantau tugas yang sudah diambil',
+          onTap: onOpenJobs,
+        ),
+        MenuCard(
+          icon: Icons.person,
+          title: 'PROFIL SAYA',
+          subtitle: 'Lihat informasi akun dan aktivitas',
+          onTap: onOpenProfile,
+        ),
+        const SizedBox(height: 18),
+        const Text(
+          'Catatan: nominal hadiah di aplikasi ini masih berupa simulasi.',
+          style: TextStyle(color: Colors.white54, fontSize: 12),
+        ),
+      ],
+    );
+  }
+}
+
+// KARTU MENU
+class MenuCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const MenuCard({
+    super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
     required this.onTap,
   });
 
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: darkGrey,
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(14),
+        leading: CircleAvatar(
+          backgroundColor: yellow,
+          child: Icon(icon, color: black),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.arrow_forward_ios, color: yellow),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+// DAFTAR TUGAS
+class TaskListPage extends StatelessWidget {
+  final List<TaskItem> tasks;
+  final Set<int> acceptedTasks;
+  final Function(int) onTakeTask;
+
+  const TaskListPage({
+    super.key,
+    required this.tasks,
+    required this.acceptedTasks,
+    required this.onTakeTask,
+  });
+
+  String formatRupiah(int amount) {
+    return 'Rp${amount.toString().replaceAllMapped(
+          RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+          (match) => '${match[1]}.',
+        )}';
+  }
 
   @override
-  Widget build(BuildContext context) => Card(
-        color: const Color(0xFF24202A),
-        margin: const EdgeInsets.only(bottom: 14),
-        child: ListTile(
-          contentPadding: const EdgeInsets.all(16),
-          leading: Icon(
-            icon,
-            color: Colors.amber,
-            size: 32,
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Text(
+          'TUGAS TERSEDIA',
+          style: TextStyle(
+            color: yellow,
+            fontSize: 21,
+            fontWeight: FontWeight.bold,
           ),
-          title: Text(
-            title,
-            style: const TextStyle(
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'Pilih aktivitas yang ingin kamu kerjakan.',
+          style: TextStyle(color: Colors.white70),
+        ),
+        const SizedBox(height: 18),
+        ...tasks.map((task) {
+          final alreadyTaken = acceptedTasks.contains(task.id);
+
+          return Card(
+            color: darkGrey,
+            margin: const EdgeInsets.only(bottom: 14),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: yellow,
+                        child: Icon(task.icon, color: black),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          task.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    task.description,
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Hadiah simulasi: ${formatRupiah(task.reward)}',
+                    style: const TextStyle(
+                      color: yellow,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor:
+                            alreadyTaken ? Colors.grey : yellow,
+                        foregroundColor: black,
+                      ),
+                      onPressed: alreadyTaken
+                          ? null
+                          : () {
+                              onTakeTask(task.id);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Tugas "${task.title}" berhasil diambil.',
+                                  ),
+                                ),
+                              );
+                            },
+                      child: Text(
+                        alreadyTaken ? 'SUDAH DIAMBIL' : 'AMBIL TUGAS',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+}
+
+// PEKERJAAN SAYA
+class JobsPage extends StatelessWidget {
+  final List<TaskItem> tasks;
+  final Set<int> acceptedTasks;
+  final Set<int> completedTasks;
+  final Function(int) onComplete;
+
+  const JobsPage({
+    super.key,
+    required this.tasks,
+    required this.acceptedTasks,
+    required this.completedTasks,
+    required this.onComplete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final myTasks =
+        tasks.where((task) => acceptedTasks.contains(task.id)).toList();
+
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Text(
+          'PEKERJAAN SAYA',
+          style: TextStyle(
+            color: yellow,
+            fontSize: 21,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 15),
+        if (myTasks.isEmpty)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(35),
+              child: Column(
+                children: [
+                  Icon(Icons.work_off, size: 65, color: Colors.white38),
+                  SizedBox(height: 12),
+                  Text(
+                    'Belum ada pekerjaan.',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                  Text(
+                    'Ambil tugas terlebih dahulu di menu Tugas.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white54),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ...myTasks.map((task) {
+          final isCompleted = completedTasks.contains(task.id);
+
+          return Card(
+            color: darkGrey,
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(14),
+              leading: Icon(
+                isCompleted ? Icons.check_circle : Icons.pending_actions,
+                color: isCompleted ? Colors.greenAccent : yellow,
+                size: 32,
+              ),
+              title: Text(
+                task.title,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: Text(
+                isCompleted ? 'Status: Selesai' : 'Status: Sedang dikerjakan',
+              ),
+              trailing: isCompleted
+                  ? const Icon(Icons.verified, color: Colors.greenAccent)
+                  : TextButton(
+                      onPressed: () {
+                        onComplete(task.id);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Tugas ditandai selesai (simulasi).'),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        'SELESAI',
+                        style: TextStyle(color: yellow),
+                      ),
+                    ),
+            ),
+          );
+        }),
+        if (myTasks.isNotEmpty)
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'Status penyelesaian ini masih simulasi dan belum diverifikasi admin.',
+              style: TextStyle(color: Colors.white54, fontSize: 12),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// PROFIL
+class ProfilePage extends StatelessWidget {
+  final int acceptedCount;
+  final int completedCount;
+  final int balance;
+
+  const ProfilePage({
+    super.key,
+    required this.acceptedCount,
+    required this.completedCount,
+    required this.balance,
+  });
+
+  String formatRupiah(int amount) {
+    return 'Rp${amount.toString().replaceAllMapped(
+          RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+          (match) => '${match[1]}.',
+        )}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(18),
+      children: [
+        const Center(
+          child: CircleAvatar(
+            radius: 45,
+            backgroundColor: yellow,
+            child: Icon(Icons.person, color: black, size: 50),
+          ),
+        ),
+        const SizedBox(height: 14),
+        const Center(
+          child: Text(
+            'MEMBER MG BUZZER',
+            style: TextStyle(
+              color: yellow,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
-          subtitle: Text(subtitle),
-          trailing: const Icon(
-            Icons.chevron_right,
-            color: Colors.amber,
+        ),
+        const SizedBox(height: 25),
+        profileInfo(Icons.badge, 'Status Akun', 'Demo Member'),
+        profileInfo(Icons.assignment, 'Tugas Diambil', '$acceptedCount tugas'),
+        profileInfo(Icons.check_circle, 'Tugas Selesai', '$completedCount tugas'),
+        profileInfo(
+          Icons.account_balance_wallet,
+          'Saldo Simulasi',
+          formatRupiah(balance),
+        ),
+        const SizedBox(height: 18),
+        Container(
+          padding: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+            color: darkGrey,
+            borderRadius: BorderRadius.circular(12),
           ),
-          onTap: onTap,
-        ),
-      );
-}
-
-class SectionPage extends StatelessWidget {
-  const SectionPage({
-    super.key,
-    required this.title,
-    required this.icon,
-    required this.description,
-  });
-
-  final String title;
-  final IconData icon;
-  final String description;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: Text(title),
-        ),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  icon,
-                  size: 72,
-                  color: Colors.amber,
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.amber,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  description,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
+          child: const Text(
+            'Ini masih versi demo. Data akun, saldo, dan pekerjaan belum disimpan ke server dan belum bisa dicairkan.',
+            style: TextStyle(color: Colors.white70),
           ),
         ),
-      );
+      ],
+    );
+  }
+
+  Widget profileInfo(IconData icon, String title, String value) {
+    return Card(
+      color: darkGrey,
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        leading: Icon(icon, color: yellow),
+        title: Text(title),
+        trailing: Text(
+          value,
+          style: const TextStyle(
+            color: yellow,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
 }
