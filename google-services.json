@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "499363682800",
+    "project_id": "mg-buzzer",
+    "storage_bucket": "mg-buzzer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:499363682800:android:bd0083007d1c26d978a535",
+        "android_client_info": {
+          "package_name": "com.mgstore.mg_buzzer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB16UwFnj_vhWn6zM6gSah4h7DmU5UlDWs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
