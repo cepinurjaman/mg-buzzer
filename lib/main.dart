@@ -70,12 +70,13 @@ class WelcomePage extends StatelessWidget {
                       foregroundColor: Colors.black,
                     ),
                     onPressed: () {
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (_) => const DashboardPage(),
-                        ),
-                      );
-                    },
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const DashboardPage(),
+    ),
+  );
+},
                     child: const Text(
                       'MULAI',
                       style: TextStyle(
