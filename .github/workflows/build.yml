@@ -29,28 +29,24 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Create Fresh Flutter Android Project
+      - name: Prepare Android Project
         run: |
-          flutter create \
-            --platforms=android \
-            --org com.mgstore \
-            --project-name mg_buzzer \
-            app
-
-      - name: Install App Source
-        run: |
-          cp lib/main.dart app/lib/main.dart
+          if [ ! -d android ]; then
+            flutter create \
+              --platforms=android \
+              --org com.mgstore \
+              --project-name mg_buzzer \
+              .
+          fi
 
       - name: Install Dependencies
-        working-directory: app
         run: flutter pub get
 
       - name: Build Release APK
-        working-directory: app
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MG-BUZZER-ANDROID
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
