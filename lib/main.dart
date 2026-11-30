@@ -64,7 +64,87 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void dispose() { email.dispose(); pass.dispose(); name.dispose(); super.dispose(); }
   @override
-  Widget build(BuildContext context) => Scaffold(
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(22),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Icon(
+                  Icons.campaign,
+                  size: 52,
+                  color: Colors.amber,
+                ),
+                const Text(
+                  'MG BUZZER',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                if (register)
+                  TextField(
+                    controller: name,
+                    decoration: const InputDecoration(
+                      labelText: 'Nama',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                if (register) const SizedBox(height: 10),
+                TextField(
+                  controller: email,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: pass,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Password',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: busy ? null : go,
+                  child: Text(
+                    busy
+                        ? 'Memproses...'
+                        : register
+                            ? 'DAFTAR'
+                            : 'MASUK',
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => setState(
+                    () => register = !register,
+                  ),
+                  child: Text(
+                    register
+                        ? 'Sudah punya akun? Masuk'
+                        : 'Belum punya akun? Daftar',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
     body: Center(child: SingleChildScrollView(padding: const EdgeInsets.all(22), child: Card(
       child: Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const Icon(Icons.campaign, size: 52, color: Colors.amber),
