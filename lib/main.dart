@@ -8,18 +8,99 @@ import 'package:url_launcher/url_launcher.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+
   runApp(const MgBuzzer());
 }
 
 class MgBuzzer extends StatelessWidget {
   const MgBuzzer({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'MG BUZZER', debugShowCheckedModeBanner: false,
-    theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.amber), useMaterial3: true),
-    home: const AuthGate(),
-  );
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'MG BUZZER',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.amber,
+        ),
+        useMaterial3: true,
+      ),
+      home: const FirebaseInitializer(),
+    );
+  }
+}
+
+class FirebaseInitializer extends StatefulWidget {
+  const FirebaseInitializer({super.key});
+
+  @override
+  State<FirebaseInitializer> createState() =>
+      _FirebaseInitializerState();
+}
+
+class _FirebaseInitializerState
+    extends State<FirebaseInitializer> {
+
+  late final Future<void> initialization;
+
+  @override
+  void initState() {
+    super.initState();
+    initialization = Firebase.initializeApp();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: initialization,
+      builder: (context, snapshot) {
+
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        if (snapshot.hasError) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      color: Colors.red,
+                      size: 55,
+                    ),
+                    const SizedBox(height: 15),
+                    const Text(
+                      'Firebase gagal diinisialisasi',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      '${snapshot.error}',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
+        return const AuthGate();
+      },
+    );
+  }
 }
 
 void msg(BuildContext c, String s) => ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text(s)));
