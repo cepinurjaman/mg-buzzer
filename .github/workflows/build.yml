@@ -29,9 +29,20 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Prepare Android Project
+            - name: Prepare Android Project
+        run: |
+          if [ ! -d android ]; then
+            flutter create \
+              --platforms=android \
+              --org com.mgstore \
+              --project-name mg_buzzer \
+              .
+          fi
+
       - name: Setup Firebase Configuration
         run: |
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
     mkdir -p android/app
     cp google-services.json android/app/google-services.json
         run: |
