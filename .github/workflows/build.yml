@@ -30,6 +30,10 @@ jobs:
           cache: true
 
       - name: Prepare Android Project
+      - name: Setup Firebase Configuration
+  run: |
+    mkdir -p android/app
+    cp google-services.json android/app/google-services.json
         run: |
           if [ ! -d android ]; then
             flutter create \
